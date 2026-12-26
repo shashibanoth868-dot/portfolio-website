@@ -17,3 +17,8 @@ navLinks.querySelectorAll("a").forEach((link) => {
 
 // Current year in the footer
 document.getElementById("year").textContent = new Date().getFullYear();
+
+// Placeholder social links (LinkedIn / LeetCode) — replace href="#" with real profile URLs
+document.querySelectorAll(".placeholder-link").forEach((link) => {
+  link.addEventListener("click", (event) => event.preventDefault());
+});
