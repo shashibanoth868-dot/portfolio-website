@@ -75,3 +75,9 @@ a{color:#00D4FF}
 .modal-tech li{padding:5px 14px;font-size:.9rem}
 .modal-actions{margin-top:24px}
 body.modal-open{overflow:hidden}
+
+.modal-tools{display:grid;gap:10px}
+.tool-row{background:rgba(7,17,31,.55);border:1px solid rgba(0,212,255,.22);border-radius:12px;padding:12px 14px}
+.tool-row strong{color:#00D4FF;display:block;margin-bottom:2px}
+.tool-row span{color:#cbd5e1;font-size:.95rem}
+.modal{width:min(760px,100%)}
