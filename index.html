@@ -75,33 +75,44 @@
 
     <section class="section container" id="projects">
       <h2>Projects</h2>
+      <p class="projects-hint">Tap any project to see its overview.</p>
       <div class="projects">
-        <article class="card">
+        <article class="card" data-project="weathermind" tabindex="0" role="button" aria-haspopup="dialog">
+          <h3>WeatherMind AI</h3>
+          <p>Premium AI weather app — current location, rain prediction, alerts, maps, farming &amp; health assistants.</p>
+          <span class="card-cta">View Overview →</span>
+        </article>
+        <article class="card" data-project="portfolio" tabindex="0" role="button" aria-haspopup="dialog">
+          <h3>Portfolio Website</h3>
+          <p>My personal developer portfolio with projects, skills and contact — dark navy futuristic theme.</p>
+          <span class="card-cta">View Overview →</span>
+        </article>
+        <article class="card" data-project="grains" tabindex="0" role="button" aria-haspopup="dialog">
           <h3>Grains Detection App</h3>
           <p>A Python ML project that classifies grain images (rice, wheat, maize, millet) using colour and texture features with a nearest-centroid classifier.</p>
           <a href="https://github.com/shashibanoth868-dot/grains-detection-app" target="_blank" rel="noopener">View on GitHub →</a>
         </article>
-        <article class="card">
+        <article class="card" data-project="chatbot" tabindex="0" role="button" aria-haspopup="dialog">
           <h3>AI Chatbot with RAG</h3>
           <p>A Python chatbot using Retrieval-Augmented Generation: TF-IDF retrieval over a knowledge base with optional LLM-generated answers. Built while learning AI/ML, LLMs, Agentic AI and RAG.</p>
           <a href="https://github.com/shashibanoth868-dot/ai-chatbot-rag" target="_blank" rel="noopener">View on GitHub →</a>
         </article>
-        <article class="card">
+        <article class="card" data-project="department" tabindex="0" role="button" aria-haspopup="dialog">
           <h3>Department Website</h3>
           <p>A simple static web page for a Department of Computer Science, made with HTML as part of Git lab tasks.</p>
           <a href="https://github.com/shashibanoth868-dot/DepartmentWebsite" target="_blank" rel="noopener">View on GitHub →</a>
         </article>
-        <article class="card">
+        <article class="card" data-project="gitlab" tabindex="0" role="button" aria-haspopup="dialog">
           <h3>Git Remote Lab</h3>
           <p>Practising Git version control and remote collaboration: commits, pushing to GitHub, and working with branches.</p>
           <a href="https://github.com/shashibanoth868-dot/GitRemoteLab" target="_blank" rel="noopener">View on GitHub →</a>
         </article>
-        <article class="card">
+        <article class="card" data-project="smartwatch" tabindex="0" role="button" aria-haspopup="dialog">
           <h3>smart-watch</h3>
           <p>My first Git repository, created while learning Git and GitHub.</p>
           <a href="https://github.com/shashibanoth868-dot/smart-watch" target="_blank" rel="noopener">View on GitHub →</a>
         </article>
-        <article class="card">
+        <article class="card" data-project="bus" tabindex="0" role="button" aria-haspopup="dialog">
           <h3>bus-booking</h3>
           <p>Bus booking backend REST API built with Node.js and Express — bus search, seat selection, auth and bookings, with separate backend/frontend folders.</p>
           <a href="https://github.com/shashibanoth868-dot/bus-booking" target="_blank" rel="noopener">View on GitHub →</a>
@@ -131,6 +142,20 @@
       </div>
     </section>
   </main>
+
+  <div class="modal-backdrop" id="projectModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+      <p class="contact-label">PROJECT OVERVIEW</p>
+      <h3 id="modalTitle"></h3>
+      <p id="modalDesc" class="modal-desc"></p>
+      <h4>Tech Stack</h4>
+      <ul class="skills modal-tech" id="modalTech"></ul>
+      <h4>Features</h4>
+      <ul class="modal-features" id="modalFeatures"></ul>
+      <div class="hero-actions modal-actions" id="modalLinks"></div>
+    </div>
+  </div>
 
   <footer class="site-footer">
     <p>© <span id="year"></span> Banoth Shashikanth · <a href="mailto:shashibanoth868@gmail.com">shashibanoth868@gmail.com</a></p>
