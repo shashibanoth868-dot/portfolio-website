@@ -88,3 +88,10 @@ body.modal-open{overflow:hidden}
 .leetcode-card{border-color:rgba(245,158,11,.45)}
 .leetcode-card h3{color:#F59E0B}
 .leetcode-card p{color:#cbd5e1}
+
+/* Explicit overview button on every project card */
+.card-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:6px}
+.overview-btn{appearance:none;-webkit-appearance:none;border:none;cursor:pointer;min-height:44px;padding:11px 20px;border-radius:10px;background:linear-gradient(90deg,#00D4FF,#8B5CF6);color:#fff;font:inherit;font-weight:700;-webkit-tap-highlight-color:transparent;transition:transform .2s,box-shadow .2s}
+.overview-btn:hover,.overview-btn:focus-visible{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,212,255,.4);outline:none}
+.overview-btn:active{transform:scale(.98)}
+.card-github{font-weight:600;text-decoration:none;padding:10px 2px}

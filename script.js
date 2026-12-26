@@ -44,12 +44,19 @@ function openProject(key){
     (p.live?`<a class="btn" href="${p.live}" target="_blank" rel="noopener">Live Demo →</a>`:"")+
     `<a class="btn btn-outline" href="${p.github}" target="_blank" rel="noopener">GitHub →</a>`;
   modal.hidden=false; document.body.classList.add("modal-open");
+  const box=modal.querySelector(".modal"); if(box)box.scrollTop=0;
   document.getElementById("modalClose").focus();
 }
 function closeProject(){modal.hidden=true;document.body.classList.remove("modal-open");}
-document.querySelectorAll("[data-project]").forEach(card=>{
-  card.addEventListener("click",e=>{if(e.target.closest("a"))return;openProject(card.dataset.project);});
-  card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openProject(card.dataset.project);}});
+// One delegated handler: the explicit "View Overview" button on every card
+// opens the modal; tapping anywhere else on the card does too. GitHub links
+// keep their normal behaviour.
+document.addEventListener("click",e=>{
+  const btn=e.target.closest("[data-overview]");
+  if(btn){e.preventDefault();e.stopPropagation();openProject(btn.dataset.overview);return;}
+  if(e.target.closest("a"))return;
+  const card=e.target.closest("[data-project]");
+  if(card)openProject(card.dataset.project);
 });
 document.getElementById("modalClose").addEventListener("click",closeProject);
 modal.addEventListener("click",e=>{if(e.target===modal)closeProject();});
