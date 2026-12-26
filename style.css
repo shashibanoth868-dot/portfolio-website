@@ -81,3 +81,10 @@ body.modal-open{overflow:hidden}
 .tool-row strong{color:#00D4FF;display:block;margin-bottom:2px}
 .tool-row span{color:#cbd5e1;font-size:.95rem}
 .modal{width:min(760px,100%)}
+.skill-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:18px}
+.skill-group h3{color:#00D4FF;margin-bottom:14px}
+.skill-group .skills{gap:10px}
+.skill-group .skills li{padding:6px 14px;font-size:.92rem}
+.leetcode-card{border-color:rgba(245,158,11,.45)}
+.leetcode-card h3{color:#F59E0B}
+.leetcode-card p{color:#cbd5e1}

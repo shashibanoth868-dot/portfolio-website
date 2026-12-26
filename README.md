@@ -12,7 +12,7 @@ Sections:
 
 - **Hero** — name and a short introduction
 - **About** — who I am and what I'm learning
-- **Skills** — HTML, CSS, JavaScript basics, web development, Git & GitHub basics
+- **Skills** — Web development & AI (HTML, CSS, JavaScript basics, Git & GitHub basics, AI/ML, LLMs, Agentic AI, AI Agents, RAG), DSA (Data Structures, Algorithms, Problem Solving, Time & Space Complexity), Core CS (OOP, DBMS, Operating Systems, Computer Networks, TOC), and LeetCode problem-solving practice
 - **Projects** — links to my GitHub repositories
 - **Contact** — my GitHub profile
 
