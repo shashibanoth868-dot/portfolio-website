@@ -62,7 +62,7 @@ document.getElementById("modalClose").addEventListener("click",closeProject);
 modal.addEventListener("click",e=>{if(e.target===modal)closeProject();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!modal.hidden)closeProject();});
 
-// ===== Animations (netflix3) =====
+// ===== Animations (netflix4) =====
 (function(){
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.documentElement.classList.add("js-anim");
@@ -78,31 +78,6 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!modal.hidden)close
   };
   document.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
-
-  // Hero heading: letter-by-letter reveal (text unchanged)
-  const h1 = document.querySelector(".hero h1");
-  if (h1 && !reduced) {
-    const text = h1.textContent;
-    h1.setAttribute("aria-label", text);
-    h1.innerHTML = [...text].map((ch, i) =>
-      ch === " " ? " " : `<span class="letter" style="--i:${i}" aria-hidden="true">${ch}</span>`
-    ).join("");
-  }
-
-  // Eyebrow typing effect (same text, typed out)
-  const eyebrow = document.querySelector(".eyebrow");
-  if (eyebrow && !reduced) {
-    const full = eyebrow.textContent;
-    eyebrow.textContent = "";
-    eyebrow.classList.add("typing");
-    let i = 0;
-    const type = () => {
-      eyebrow.textContent = full.slice(0, ++i);
-      if (i < full.length) setTimeout(type, 70);
-      else setTimeout(() => eyebrow.classList.remove("typing"), 1600);
-    };
-    setTimeout(type, 350);
-  }
 
   // Scroll reveal on sections, headings, cards, skill pills
   const groups = [

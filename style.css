@@ -96,7 +96,7 @@ body.modal-open{overflow:hidden}
 .overview-btn:active{transform:scale(.98)}
 .card-github{font-weight:600;text-decoration:none;padding:10px 2px}
 
-/* ===== Animations (netflix3): scroll reveal, text, hover ===== */
+/* ===== Animations (netflix4): scroll reveal, text, hover ===== */
 body{overflow-x:hidden}
 body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(600px 400px at 80% 10%,rgba(184,74,66,.16),transparent 60%),radial-gradient(500px 380px at 10% 85%,rgba(184,74,66,.12),transparent 60%);animation:bgDrift 14s ease-in-out infinite alternate}
 @keyframes bgDrift{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(2%,2%,0) scale(1.06)}}
@@ -148,3 +148,12 @@ html.js-anim .section h2.in::after{width:64px}
  html.js-anim .reveal{opacity:1;transform:none}
  .hero h1 .letter{opacity:1}
 }
+
+/* ===== Hero intro (netflix4): Hello, I'm Shashikanth 👋 ===== */
+.hero h1.hero-intro{background:none;-webkit-background-clip:initial;background-clip:initial;color:#fff;font-size:clamp(2rem,7vw,3.4rem);line-height:1.2;margin:10px 0 16px;animation:none}
+.hero-intro .intro-word{display:inline-block;opacity:0;animation:introWord .7s cubic-bezier(.22,.61,.36,1) forwards;animation-delay:var(--d,0s)}
+.hero-intro .intro-name{color:#D9776B}
+.hero-intro .wave{display:inline-block;opacity:0;transform-origin:70% 70%;animation:introWord .6s ease forwards,waveHand 2.6s ease-in-out .7s infinite}
+@keyframes introWord{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes waveHand{0%,55%,100%{transform:rotate(0deg)}10%{transform:rotate(16deg)}20%{transform:rotate(-8deg)}30%{transform:rotate(16deg)}40%{transform:rotate(-6deg)}48%{transform:rotate(8deg)}}
+@media (prefers-reduced-motion:reduce){.hero-intro .intro-word,.hero-intro .wave{opacity:1}}
