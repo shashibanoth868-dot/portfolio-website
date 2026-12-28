@@ -61,3 +61,79 @@ document.addEventListener("click",e=>{
 document.getElementById("modalClose").addEventListener("click",closeProject);
 modal.addEventListener("click",e=>{if(e.target===modal)closeProject();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!modal.hidden)closeProject();});
+
+// ===== Animations (netflix3) =====
+(function(){
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.documentElement.classList.add("js-anim");
+
+  // Scroll progress bar
+  const bar = document.createElement("div");
+  bar.id = "scrollProgress";
+  document.body.appendChild(bar);
+  const onScroll = () => {
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+  };
+  document.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // Hero heading: letter-by-letter reveal (text unchanged)
+  const h1 = document.querySelector(".hero h1");
+  if (h1 && !reduced) {
+    const text = h1.textContent;
+    h1.setAttribute("aria-label", text);
+    h1.innerHTML = [...text].map((ch, i) =>
+      ch === " " ? " " : `<span class="letter" style="--i:${i}" aria-hidden="true">${ch}</span>`
+    ).join("");
+  }
+
+  // Eyebrow typing effect (same text, typed out)
+  const eyebrow = document.querySelector(".eyebrow");
+  if (eyebrow && !reduced) {
+    const full = eyebrow.textContent;
+    eyebrow.textContent = "";
+    eyebrow.classList.add("typing");
+    let i = 0;
+    const type = () => {
+      eyebrow.textContent = full.slice(0, ++i);
+      if (i < full.length) setTimeout(type, 70);
+      else setTimeout(() => eyebrow.classList.remove("typing"), 1600);
+    };
+    setTimeout(type, 350);
+  }
+
+  // Scroll reveal on sections, headings, cards, skill pills
+  const groups = [
+    [".section h2", "reveal-left"],
+    [".about-layout > p, .projects-hint", "reveal"],
+    [".about-photo", "reveal-zoom"],
+    [".skill-group, .projects .card, .contact-card", "reveal"],
+  ];
+  const targets = [];
+  groups.forEach(([sel, cls]) => {
+    document.querySelectorAll(sel).forEach((el, idx) => {
+      el.classList.add("reveal", cls);
+      el.style.setProperty("--d", (idx % 6) * 90 + "ms");
+      targets.push(el);
+    });
+  });
+  // Skill pills pop in one by one inside each group
+  document.querySelectorAll(".skill-group .skills li").forEach((li, idx) => {
+    li.classList.add("reveal", "reveal-zoom");
+    li.style.setProperty("--d", (idx % 10) * 60 + "ms");
+    targets.push(li);
+  });
+
+  if (reduced || !("IntersectionObserver" in window)) {
+    targets.forEach(el => el.classList.add("in"));
+    return;
+  }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+  targets.forEach(el => io.observe(el));
+})();

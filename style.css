@@ -95,3 +95,56 @@ body.modal-open{overflow:hidden}
 .overview-btn:hover,.overview-btn:focus-visible{transform:translateY(-2px);box-shadow:0 8px 24px rgba(184,74,66,.22);outline:none}
 .overview-btn:active{transform:scale(.98)}
 .card-github{font-weight:600;text-decoration:none;padding:10px 2px}
+
+/* ===== Animations (netflix3): scroll reveal, text, hover ===== */
+body{overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(600px 400px at 80% 10%,rgba(184,74,66,.16),transparent 60%),radial-gradient(500px 380px at 10% 85%,rgba(184,74,66,.12),transparent 60%);animation:bgDrift 14s ease-in-out infinite alternate}
+@keyframes bgDrift{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(2%,2%,0) scale(1.06)}}
+#scrollProgress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#7A2E28,#B84A42);z-index:60;transition:width .1s linear}
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes caretBlink{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes shine{from{transform:translateX(-120%) skewX(-18deg)}to{transform:translateX(220%) skewX(-18deg)}}
+@keyframes modalPop{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.hero-photo{animation:fadeUp .8s ease both,floaty 5s ease-in-out 1s infinite}
+.eyebrow{animation:fadeUp .7s .15s ease both}
+.eyebrow.typing::after{content:"|";margin-left:2px;color:#B84A42;animation:caretBlink .8s steps(1) infinite}
+.hero h1{animation:fadeUp .8s .25s ease both}
+.hero h1 .letter{display:inline-block;opacity:0;animation:fadeUp .55s ease forwards;animation-delay:calc(.3s + var(--i)*45ms)}
+.hero-text{animation:fadeUp .8s .55s ease both}
+.hero-actions{animation:fadeUp .8s .7s ease both}
+.hero-email{animation:fadeUp .8s .85s ease both}
+.social-icons{animation:fadeUp .8s 1s ease both}
+.social-icons a{transition:transform .25s,box-shadow .25s,background .25s}
+.social-icons a:hover{transform:translateY(-4px) scale(1.1) rotate(-4deg)}
+.nav-links a{position:relative;transition:color .25s}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-5px;height:2px;width:0;background:#B84A42;transition:width .3s ease}
+.nav-links a:hover::after{width:100%}
+.logo{transition:letter-spacing .3s ease}
+.logo:hover{letter-spacing:.06em}
+.btn,.overview-btn{position:relative;overflow:hidden}
+.btn::after,.overview-btn::after{content:"";position:absolute;top:0;bottom:0;width:45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:translateX(-120%) skewX(-18deg);pointer-events:none}
+.btn:hover::after,.overview-btn:hover::after{animation:shine .7s ease}
+.btn:active{transform:scale(.97)}
+/* Scroll reveal — only hidden when JS is running (html.js-anim) */
+html.js-anim .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.61,.36,1);transition-delay:var(--d,0ms);will-change:opacity,transform}
+html.js-anim .reveal-left{transform:translateX(-36px)}
+html.js-anim .reveal-right{transform:translateX(36px)}
+html.js-anim .reveal-zoom{transform:scale(.92)}
+html.js-anim .reveal.in{opacity:1;transform:none}
+.section h2{position:relative;display:inline-block}
+.section h2::after{content:"";position:absolute;left:0;bottom:-6px;height:3px;width:0;border-radius:3px;background:linear-gradient(90deg,#B84A42,#7A2E28);transition:width .8s ease .2s}
+html.js-anim .section h2.in::after{width:64px}
+.card,.contact-card{transition:transform .3s ease,background .3s ease,box-shadow .3s ease,border-color .3s ease}
+.card:hover,.contact-card:hover{transform:translateY(-6px) scale(1.015);border-color:rgba(184,74,66,.45)}
+.skills li{transition:transform .25s ease,background .25s ease,color .25s ease}
+.skills li:hover{transform:translateY(-3px) scale(1.06);background:#B84A42;color:#fff}
+.about-photo{animation:floaty 6s ease-in-out infinite}
+.modal-backdrop:not([hidden]) .modal{animation:modalPop .35s cubic-bezier(.22,.61,.36,1) both}
+.site-footer{animation:fadeUp .8s ease both}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+ html{scroll-behavior:auto}
+ html.js-anim .reveal{opacity:1;transform:none}
+ .hero h1 .letter{opacity:1}
+}
