@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KhetiIQ — Crop Profit Intelligence</title><meta name="description" content="AI-powered crop profit intelligence for Telangana farmers.">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2e5e2a">
+<link rel="stylesheet" href="style.css?v=1"></head><body>
+<header><div class="brand"><span class="logo">🌾</span><div><h1>KhetiIQ</h1><p data-i="tag">Farm-level crop profit intelligence — before you plant</p></div></div>
+<div class="head-actions"><select id="lang" aria-label="Language"><option value="en">English</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option></select>
+<button id="installBtn" class="ghost" hidden>Install App</button></div></header>
+<div class="alert">⚠️ <b>Honest limit:</b> Crop, cost &amp; price data in this version is <b>illustrative demo data</b> for Telangana pilot testing — not validated agronomic advice and not a profit guarantee. Verify with local KVK / agriculture officer / PJTSAU expert before planting. Weather is live from Open-Meteo.</div>
+<nav id="tabs"></nav>
+<main>
+<section class="tab active" id="tab-home">
+ <div class="hero"><h2 data-i="hero">Which crop is right for <em>your</em> farm?</h2><p data-i="herop">Soil + water + budget + labour + market — net profit, break-even and downside risk, before you spend.</p>
+ <button class="primary big" onclick="go('planner')" data-i="start">Start Crop Analysis →</button>
+ <button class="ghost big" onclick="speakReport()">🔊 <span data-i="listen">Listen in Telugu</span></button></div>
+ <div class="grid cards" id="modules"></div>
+ <div class="panel"><h3>How KhetiIQ decides</h3><ol class="steps"><li>Validate inputs &amp; data quality</li><li>Agronomic filter — soil, season, water</li><li>Yield &amp; cost estimation</li><li>Revenue scenarios</li><li>Risk assessment</li><li>Portfolio optimisation under your limits</li><li>Plain-language explanation</li></ol></div>
+</section>
+
+<section class="tab" id="tab-farm"><h2>👨‍🌾 My Farm</h2><div class="panel form" id="farmForm"></div>
+<button class="primary" onclick="saveFarm()">Save Farm</button> <span id="farmMsg"></span>
+<div class="panel"><h3>Plots</h3><div id="plots"></div><button class="ghost" onclick="addPlot()">+ Add Plot</button></div></section>
+
+<section class="tab" id="tab-soil"><h2>🧪 Soil Intelligence</h2>
+<div class="panel"><p>Upload soil-test report photo (preview only — confirm values manually; phone photo cannot measure nutrients) or enter lab values.</p>
+<input type="file" id="soilFile" accept="image/*,.pdf"><img id="soilPreview" alt="" style="max-width:100%;border-radius:12px;margin-top:10px">
+<div class="form" id="soilForm"></div><button class="primary" onclick="saveFarm();analyse()">Save &amp; Analyse</button>
+<div id="soilAdvice"></div></div></section>
+
+<section class="tab" id="tab-climate"><h2>🌦️ Climate Outlook</h2><div class="panel">
+<label>District <select id="district"></select></label> <button class="primary" onclick="loadWeather()">Get Live Weather</button>
+<button class="ghost" onclick="geoWeather()">📍 Use My Location</button><div id="weather"><p>Live forecast from Open-Meteo (free, no key).</p></div></div></section>
+
+<section class="tab" id="tab-planner"><h2>🤖 AI Crop Planner &amp; Profit Calculator</h2>
+<div class="panel form" id="planForm"></div>
+<button class="primary big" onclick="analyse()">Analyse Crops</button>
+<div id="summary"></div><canvas id="chart" width="900" height="320"></canvas><div id="results"></div></section>
+
+<section class="tab" id="tab-portfolio"><h2>🧩 Crop Portfolio Optimizer</h2><p>Plans respect land, budget, water &amp; labour limits. Staggered, diversified options — not one crop for whole farm.</p>
+<button class="primary" onclick="analyse();renderPortfolio()">Generate Plans A–D</button><div id="portfolio"></div></section>
+
+<section class="tab" id="tab-market"><h2>🏪 Market &amp; Buyers</h2><div class="panel">
+<p>Demo mandi prices (edit with today's real price). Mandi price ≠ farm-gate price — transport &amp; commission deducted in profit calc.</p>
+<div id="marketTable"></div>
+<div class="form"><label>Nearest mandi <input id="mandi" value="Asifabad"></label><label>Distance km <input id="dist" type="number" value="18"></label>
+<label>Transport ₹/quintal/km <input id="transRate" type="number" value="4"></label></div>
+<h3>Buyer leads (unverified demo)</h3><ul><li>Local FPO collection centre — quantity/quality to confirm</li><li>Mandi commission agent — price on arrival day</li><li>Processor/wholesaler — only with written terms</li></ul>
+<p class="warn">A buyer lead is not a confirmed order. Never plant perishables without a real buyer route.</p></div></section>
+
+<section class="tab" id="tab-calendar"><h2>📅 Crop Calendar &amp; Workload</h2><div class="panel form">
+<label>Crop <select id="calCrop"></select></label><label>Sowing date <input id="sowDate" type="date"></label></div>
+<button class="primary" onclick="renderCalendar()">Make Calendar</button><div id="calendar"></div></section>
+
+<section class="tab" id="tab-voice"><h2>🎙️ Voice Assistant</h2><div class="panel">
+<p>Ask in Telugu / English: “best crop”, “profit”, “risk”, “water”, “market”.</p>
+<input id="voiceQ" placeholder="Type or speak your question…" style="width:100%;padding:12px">
+<div style="margin:10px 0"><button class="primary" onclick="askVoice()">Ask</button>
+<button class="ghost" onclick="startListening()">🎤 Speak</button>
+<button class="ghost" onclick="speakReport()">🔊 Read Report</button></div>
+<div id="voiceAns"></div></div></section>
+
+<section class="tab" id="tab-tracker"><h2>📈 Actual Profit Tracker</h2><div class="panel form" id="trackForm"></div>
+<button class="primary" onclick="addOutcome()">Save Outcome</button><div id="outcomes"></div></section>
+
+<section class="tab" id="tab-report"><h2>📄 Report &amp; Sharing</h2><div class="panel" id="reportBox"></div>
+<button class="primary" onclick="window.print()">Print / Save PDF</button>
+<button class="ghost" onclick="exportJSON()">Export JSON</button>
+<button class="ghost" onclick="shareReport()">Share</button></section>
+
+<section class="tab" id="tab-expert"><h2>🧑‍🏫 Expert Help &amp; Safety</h2><div class="panel">
+<ul><li>Decision support only — not a substitute for KVK / agriculture officer / agronomist.</li>
+<li>No yield, price, profit or weather guarantee.</li><li>No pesticide prescription without locally approved guidance.</li>
+<li>Missing/stale data is flagged; confidence drops.</li><li>Your data stays in this browser (localStorage) in this version — no server account yet.</li></ul>
+<h3>Flag a recommendation for expert review</h3><textarea id="expertNote" rows="3" style="width:100%" placeholder="What looks wrong?"></textarea>
+<button class="primary" onclick="flagExpert()">Save Flag</button> <span id="expertMsg"></span>
+<h3>Roadmap (from PDF)</h3><p>Discovery → Foundation → Decision MVP → Optimisation → Pilot → Intelligence (ML/voice) → Expansion district-by-district after validation.</p></div></section>
+</main>
+<footer>KhetiIQ pilot • Telangana-first • Data: demo crop catalogue + live Open-Meteo weather • Validate locally before planting.</footer>
+<script src="script.js?v=1"></script></body></html>
